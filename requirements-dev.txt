@@ -16,7 +16,7 @@ hypothesis>=6.100
 # Security
 bandit>=1.7
 safety>=3.0
-pip-audit>=2.7
+pip-audit>=2.10.0
 
 # Build and publish
 build>=1.2
