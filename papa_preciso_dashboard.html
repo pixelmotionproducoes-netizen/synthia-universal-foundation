@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papa Preciso - Analisador de Projetos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a1a; color: #e0e0e0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: #2d2d2d; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        h1 { color: #4CAF50; margin-bottom: 10px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .stat-card { background: #333; padding: 15px; border-radius: 8px; text-align: center; }
+        .stat-number { font-size: 2em; font-weight: bold; color: #4CAF50; }
+        .filters { background: #2d2d2d; padding: 15px; border-radius: 10px; margin: 20px 0; }
+        .file-list { display: grid; gap: 10px; }
+        .file-card { background: #333; padding: 15px; border-radius: 8px; border-left: 4px solid #4CAF50; }
+        .file-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .file-name { font-weight: bold; color: #4CAF50; }
+        .file-score { background: #4CAF50; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; }
+        .file-meta { font-size: 0.9em; color: #aaa; margin: 5px 0; }
+        .file-preview { background: #2d2d2d; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 0.8em; max-height: 100px; overflow: auto; }
+        .category { margin: 30px 0; }
+        .category-header { background: #444; padding: 10px 15px; border-radius: 5px; margin-bottom: 15px; }
+        .btn { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #45a049; }
+        .search-box { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #444; background: #333; color: white; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Papa Preciso - Analisador de Projetos</h1>
+            <p>Análise inteligente do seu projeto bagunçado</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">78</div>
+                    <div>Arquivos Core</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">49</div>
+                    <div>Valiosos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div>Configurações</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div>Documentação</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="filters">
+            <input type="text" class="search-box" id="searchInput" placeholder="Buscar arquivos...">
+            <button class="btn" onclick="filterFiles('all')">Todos</button>
+            <button class="btn" onclick="filterFiles('valuable')">Valiosos</button>
+            <button class="btn" onclick="filterFiles('config')">Configurações</button>
+            <button class="btn" onclick="filterFiles('docs')">Documentação</button>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <h2>💎 Arquivos Valiosos (49)</h2>
+            </div>
+            <div class="file-list" id="valuableFiles">
+                
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">fabrica_core.py</span>
+                    <span class="file-score">100</span>
+                </div>
+                <div class="file-meta">
+                    📍 fabrica\fabrica_core.py | 📏 22661 bytes | 🕐 2025-12-11 20:34
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+🏭 FABRICA DIA 1 - Núcleo da Fábrica de Automação Synthia
+Sistema central para integração e processamento de recursos
+"""
+
+import os
+import json
+import uuid
+import hashlib
+fr...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">test_core.py</span>
+                    <span class="file-score">100</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\test_core.py | 📏 7237 bytes | 🕐 2025-12-11 20:02
+                </div>
+                <div class="file-preview">"""
+🧪 Testes do Núcleo da Fábrica Synthia
+@dependencies
+@tags core, critical, fundamental
+"""
+
+import sys
+import os
+from pathlib import Path
+
+def test_fabrica_core_import():
+    """
+    Testa importaç...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">__init__.py</span>
+                    <span class="file-score">100</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\__init__.py | 📏 2413 bytes | 🕐 2025-12-11 20:44
+                </div>
+                <div class="file-preview">"""
+🧪 Pacote de Testes Fundamentais da Fábrica Synthia
+
+Este pacote contém todos os testes fundamentais para validação
+da arquitetura e funcionalidades da Synthia.
+"""
+
+__version__ = "1.0.0"
+__author_...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">ollama_synthia.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 ollama_synthia.py | 📏 6523 bytes | 🕐 2025-12-10 00:04
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+🦙 SYNTHIA + OLLAMA - IA Local Real
+Usa seus modelos do Ollama para análise de código.
+"""
+
+import json
+import time
+import re
+from pathlib import Path
+from typing import Any,...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">fabrica_cli.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 fabrica\fabrica_cli.py | 📏 31838 bytes | 🕐 2025-12-11 20:35
+                </div>
+                <div class="file-preview"># fabrica_cli.py - Interface estruturada que gera dashboards automaticamente
+import os
+import sys
+import json
+import argparse
+from datetime import datetime
+from pathlib import Path
+from typing import ...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">neural_miner.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 foundation\neural_miner.py | 📏 66434 bytes | 🕐 2025-12-09 04:00
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+NEURAL MINER - Mineração com IA na fundação
+"""
+
+import numpy as np
+from pathlib import Path
+from datetime import datetime
+from typing import Dict, List, Any, Tuple, Optiona...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">ollama_integration.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 foundation\ollama_integration.py | 📏 9385 bytes | 🕐 2025-12-09 23:59
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+🦙 INTEGRAÇÃO SYNTHIA COM OLLAMA
+Usa modelos de IA local para análises avançadas
+"""
+
+import json
+import time
+from datetime import datetime
+from pathlib import Path
+from typi...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">__init__.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 foundation\__init__.py | 📏 1284 bytes | 🕐 2025-12-10 00:42
+                </div>
+                <div class="file-preview">"""
+Synthia DNA AI Foundation
+Hereditary-machine-learning platform with embedded DNA neural core
+"""
+
+__version__ = "1.0.0"
+__author__ = "Synthia AI Team"
+__description__ = "Universal foundation for A...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">import_fix.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 governance\import_fix.py | 📏 14068 bytes | 🕐 2025-12-09 22:28
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+🔄 IMPORT FIX INTELIGENTE - Reutilizável e Auto-detectável
+Corrige imports e organiza projetos automaticamente
+"""
+
+import sys
+import os
+import json
+import shutil
+from pathli...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">project_validator.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 governance\project_validator.py | 📏 11429 bytes | 🕐 2025-12-09 22:29
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+✅ PROJECT VALIDATOR - Valida e organiza novos projetos
+"""
+
+import os
+import sys
+import shutil
+from pathlib import Path
+from datetime import datetime
+
+
+class ProjectValidato...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">ollama_coder.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 integrations\ollama\ollama_coder.py | 📏 9903 bytes | 🕐 2025-12-09 23:25
+                </div>
+                <div class="file-preview">"""
+🦙 OLLAMA CODER - Comunicação básica com Ollama API
+Classe simples e reutilizável para todos os projetos
+"""
+
+import requests
+import json
+import time
+from typing import Dict, List, Any, Optional
+im...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">autopsy.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 pipelines\chupacrabra\autopsy.py | 📏 1872 bytes | 🕐 2025-12-10 03:39
+                </div>
+                <div class="file-preview">"""
+🔍 AUTOPSIA - Examina projetos mortos
+"""
+import os
+import ast
+from pathlib import Path
+from datetime import datetime
+
+class ProjectAutopsy:
+    """Faz autópsia completa do projeto"""
+    
+    def ...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">chupacabra.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 pipelines\chupacrabra\chupacabra.py | 📏 3535 bytes | 🕐 2025-12-10 03:39
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+🐉 CHUPACABRA - Ressuscitador de Projetos
+Synthia Universal Foundation
+"""
+import sys
+import asyncio
+from pathlib import Path
+import json
+from datetime import datetime
+
+# Imp...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">harvester.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 pipelines\chupacrabra\harvester.py | 📏 1651 bytes | 🕐 2025-12-10 03:40
+                </div>
+                <div class="file-preview">"""
+🧬 HARVESTER - Coleta DNA funcional
+"""
+import ast
+import hashlib
+from pathlib import Path
+
+class DNAHarvester:
+    """Coleta material genético do projeto"""
+    
+    def coletar(self, projeto_path...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">run_tests.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\run_tests.py | 📏 7549 bytes | 🕐 2025-12-11 20:44
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+🚀 Script Principal de Execução de Testes da Synthia
+Local: tests/run_tests.py
+
+Uso:
+  python run_tests.py              # Executa todos os testes
+  python run_tests.py --modu...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">test_companion.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\test_companion.py | 📏 14102 bytes | 🕐 2025-12-10 01:55
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+COMPANHEIRO DE TESTES PATERNOS - Synthia DNA IA
+Testes rigorosos desde a concepção
+"""
+
+import unittest
+import tempfile
+import shutil
+from pathlib import Path
+import sys
+imp...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">test_integration.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\test_integration.py | 📏 31647 bytes | 🕐 2025-12-11 20:47
+                </div>
+                <div class="file-preview">"""
+🧪 Testes de Integração da Fábrica Synthia - VERSÃO ESTÁVEL
+@dependencies test_core.*, test_cli.*, test_scanner.*
+@tags integration, system
+"""
+
+import os
+import sys
+import json
+import tempfile
+imp...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">test_runner.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\test_runner.py | 📏 35378 bytes | 🕐 2025-12-11 19:48
+                </div>
+                <div class="file-preview">"""
+🏭 SYNTHIA TEST RUNNER - Núcleo de Testes Modular
+Local: tests/fundamental_tests/test_runner.py
+"""
+
+import os
+import sys
+import json
+import inspect
+import importlib
+import unittest
+from pathlib im...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">test_simple.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\test_simple.py | 📏 3439 bytes | 🕐 2025-12-10 00:42
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Teste simples do Synthia Foundation"""
+
+import sys
+from pathlib import Path
+
+def main():
+    print("TESTE SIMPLES SYNTHIA FOUNDATION")
+    print("=" *...</div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">test_synthia_complete.py</span>
+                    <span class="file-score">90</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\test_synthia_complete.py | 📏 23645 bytes | 🕐 2025-12-10 00:30
+                </div>
+                <div class="file-preview">#!/usr/bin/env python3
+"""
+TESTE COMPLETO SYNTHIA DNA AI
+Testa todas as funcionalidades do projeto atual
+"""
+
+import sys
+import os
+import importlib
+import subprocess
+from pathlib import Path
+import ti...</div>
+            </div>
+            
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <h2>🔧 Configurações (6)</h2>
+            </div>
+            <div class="file-list" id="configFiles">
+                
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">coverage.json</span>
+                </div>
+                <div class="file-meta">
+                    📍 coverage.json | 📏 0 bytes | 🕐 2025-12-10 00:49
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">diagnostico_detalhado.json</span>
+                </div>
+                <div class="file-meta">
+                    📍 diagnostico_detalhado.json | 📏 625324 bytes | 🕐 2025-12-11 22:19
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">synthia_test_report.json</span>
+                </div>
+                <div class="file-meta">
+                    📍 synthia_test_report.json | 📏 1763 bytes | 🕐 2025-12-10 00:44
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">syn_diagnosis_20251212_001659.json</span>
+                </div>
+                <div class="file-meta">
+                    📍 syn_diagnosis_20251212_001659.json | 📏 0 bytes | 🕐 2025-12-12 00:16
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">integration_report_20251211_204757.json</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\integration_report_20251211_204757.json | 📏 1694 bytes | 🕐 2025-12-11 20:47
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">analise_completa.json</span>
+                </div>
+                <div class="file-meta">
+                    📍 _DEBUG_AUTO\relatorios\analise_completa.json | 📏 60476252 bytes | 🕐 2025-12-12 01:23
+                </div>
+            </div>
+            
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <h2>📚 Documentação (8)</h2>
+            </div>
+            <div class="file-list" id="docsFiles">
+                
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">README.md</span>
+                </div>
+                <div class="file-meta">
+                    📍 README.md | 📏 12622 bytes | 🕐 2025-12-11 18:12
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">relatorio_consolidado.md</span>
+                </div>
+                <div class="file-meta">
+                    📍 relatorio_consolidado.md | 📏 276 bytes | 🕐 2025-12-11 21:16
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">requirements.txt</span>
+                </div>
+                <div class="file-meta">
+                    📍 requirements.txt | 📏 969 bytes | 🕐 2025-12-11 21:56
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">RESUMO_DIAGNOSTICO.md</span>
+                </div>
+                <div class="file-meta">
+                    📍 RESUMO_DIAGNOSTICO.md | 📏 510505 bytes | 🕐 2025-12-11 22:19
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">requirements.txt</span>
+                </div>
+                <div class="file-meta">
+                    📍 pipelines\chupacrabra\requirements.txt | 📏 16 bytes | 🕐 2025-12-10 03:01
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">README.md</span>
+                </div>
+                <div class="file-meta">
+                    📍 tests\fundamental_tests\README.md | 📏 249 bytes | 🕐 2025-12-11 20:46
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">resumo.txt</span>
+                </div>
+                <div class="file-meta">
+                    📍 _DEBUG_AUTO\relatorios\resumo.txt | 📏 2055448 bytes | 🕐 2025-12-12 01:23
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-header">
+                    <span class="file-name">resumo_tratado.txt</span>
+                </div>
+                <div class="file-meta">
+                    📍 _DEBUG_AUTO\relatorios\resumo_tratado.txt | 📏 332 bytes | 🕐 2025-12-12 01:23
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterFiles(category) {
+            const searchValue = document.getElementById('searchInput').value.toLowerCase();
+            
+            // Filtrar por categoria e busca
+            document.querySelectorAll('.file-card').forEach(card => {
+                const fileName = card.querySelector('.file-name').textContent.toLowerCase();
+                const cardCategory = card.closest('.file-list').id.replace('Files', '');
+                
+                const matchesCategory = category === 'all' || category === cardCategory;
+                const matchesSearch = fileName.includes(searchValue);
+                
+                if (matchesCategory && matchesSearch) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Busca em tempo real
+        document.getElementById('searchInput').addEventListener('input', function() {
+            filterFiles('all');
+        });
+
+        // Destacar arquivos valiosos
+        document.querySelectorAll('.file-score').forEach(scoreEl => {
+            const score = parseInt(scoreEl.textContent);
+            if (score > 80) {
+                scoreEl.style.background = '#FF9800';
+            } else if (score > 60) {
+                scoreEl.style.background = '#2196F3';
+            }
+        });
+    </script>
+</body>
+</html>
+        

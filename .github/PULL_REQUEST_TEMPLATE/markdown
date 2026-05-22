@@ -1,0 +1,31 @@
+## 📝 Descrição
+<!-- Descreva as mudanças realizadas -->
+
+## 🎯 Tipo de Mudança
+- [ ] 🐛 Correção de bug
+- [ ] ✨ Nova funcionalidade
+- [ ] ♻️ Refatoração
+- [ ] 📚 Documentação
+- [ ] 🧪 Testes
+- [ ] ⚡ Performance
+
+## 🔧 Como testar?
+<!-- Passos para testar as mudanças -->
+1. 
+2. 
+3. 
+
+## 📊 Resultados dos Testes
+<!-- Resultados de testes locais -->
+- [ ] Testes unitários passam
+- [ ] Testes de integração passam
+- [ ] Linting aprovado
+- [ ] Cobertura mantida ou melhorada
+
+## 📸 Screenshots (se aplicável)
+
+## ✅ Checklist
+- [ ] Código segue convenções do projeto
+- [ ] Documentação atualizada
+- [ ] Testes adicionados/atualizados
+- [ ] CHANGELOG atualizado

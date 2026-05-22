@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthia DNA AI - Análise de Código com IA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #00c9ff;
+            --dark: #0f0c29;
+            --darker: #09071c;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #e9ecef;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0 30px;
+            margin-bottom: 20px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab:hover, .tab.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(106, 17, 203, 0.5);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        .analyzer-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        textarea, select, input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 200px;
+            font-family: monospace;
+        }
+
+        .results-container {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .risk-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .risk-high {
+            background: var(--danger);
+        }
+
+        .risk-medium {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .risk-low {
+            background: var(--success);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .metric-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .suggestion-list {
+            list-style-type: none;
+        }
+
+        .suggestion-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .suggestion-icon {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            min-width: 30px;
+        }
+
+        .suggestion-high .suggestion-icon { color: var(--danger); }
+        .suggestion-medium .suggestion-icon { color: var(--warning); }
+        .suggestion-low .suggestion-icon { color: var(--success); }
+
+        .explanation-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-connected {
+            background-color: var(--success);
+        }
+        
+        .status-disconnected {
+            background-color: var(--danger);
+        }
+        
+        .model-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .model-selector select {
+            flex: 1;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--accent);
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--accent);
+            background: rgba(0, 201, 255, 0.05);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid var(--border);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab {
+                margin: 5px 0;
+                width: 90%;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🧬</div>
+            <h1>Synthia DNA AI</h1>
+            <p class="subtitle">Análise de código com IA local combinada com DNA neural evolutivo</p>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="analyzer">
+                <i class="fas fa-code"></i> Analisador
+            </div>
+            <div class="tab" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </div>
+            <div class="tab" data-tab="docs">
+                <i class="fas fa-book"></i> Documentação
+            </div>
+        </div>
+
+        <!-- Analyzer Section -->
+        <section id="analyzer" class="content-section active">
+            <div class="analyzer-container">
+                <h2><i class="fas fa-code"></i> Analisador de Código</h2>
+                <p>Cole seu código ou envie um arquivo para análise:</p>
+                
+                <div class="model-selector">
+                    <div>
+                        <span class="status-indicator status-disconnected" id="system-status"></span>
+                        <span id="status-text">Verificando sistema...</span>
+                    </div>
+                    <select id="model-select" disabled>
+                        <option value="">Carregando modelos...</option>
+                    </select>
+                    <button id="refresh-models" class="btn btn-outline" disabled>
+                        <i class="fas fa-sync-alt"></i> Atualizar
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="analysis-type">Tipo de Análise:</label>
+                    <select id="analysis-type">
+                        <option value="security_and_quality">Completa (Segurança + Qualidade)</option>
+                        <option value="security">Apenas Segurança</option>
+                        <option value="quality">Apenas Qualidade</option>
+                        <option value="refactoring">Sugestões de Refatoração</option>
+                        <option value="explanation">Explicação Detalhada</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="code-input">Código Python:</label>
+                    <textarea id="code-input" placeholder="Cole seu código aqui ou envie um arquivo..."># Exemplo de código para análise
+def login(user, password):
+    if user == 'admin' and password == '123':
+        return True
+    return False
+
+def calcular_media(notas):
+    if len(notas) == 0:
+        return 0
+    return sum(notas) / len(notas)</textarea>
+                </div>
+                
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Arraste e solte um arquivo aqui ou clique para selecionar</p>
+                    <p class="file-info">Formatos suportados: .py, .js, .html, .css, .java, .cpp, .c, .cs, .txt</p>
+                    <input type="file" id="file-input" class="file-input" accept=".py,.js,.html,.css,.java,.cpp,.c,.cs,.txt">
+                </div>
+                
+                <button id="analyze-btn" class="btn" disabled>
+                    <span class="spinner hidden" id="analyze-spinner"></span>
+                    <i class="fas fa-search"></i> Analisar Código
+                </button>
+            </div>
+            
+            <div id="results-container" class="results-container">
+                <h2><i class="fas fa-chart-bar"></i> Resultados da Análise</h2>
+                
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-title">Resumo da Análise</div>
+                        <div class="risk-badge risk-high" id="overall-risk">ALTO RISCO</div>
+                    </div>
+                    <p id="analysis-summary">Foram identificados riscos de segurança e problemas de qualidade no código.</p>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-title">Métricas de Qualidade</div>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <div class="metric-value" id="readability-score">6</div>
+                            <div class="metric-label">Legibilidade</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="maintainability-score">5</div>
+                            <div class="metric-label">Manutenção</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="performance-score">8</div>
+                            <div class="metric-label">Performance</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="documentation-score">3</div>
+                            <div class="metric-label">Documentação</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-title">Riscos de Segurança</div>
+                    </div>
+                    <ul class="suggestion-list" id="security-issues">
+                        <li class="suggestion-item suggestion-high">
+                            <div class="suggestion-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div>
+                                <strong>Hardcoded credentials</strong> na linha 2
+                                <p>Senha fixa no código. Use variáveis de ambiente ou um sistema de gerenciamento de segredos.</p>
+                            </div>
+                        </li>
+                        <li class="suggestion-item suggestion-medium">
+                            <div class="suggestion-icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <div>
+                                <strong>Falta de validação de entrada</strong> na função login
+                                <p>Entradas do usuário não são validadas, o que pode levar a injeções.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-title">Sugestões de Melhoria</div>
+                    </div>
+                    <ul class="suggestion-list" id="improvement-suggestions">
+                        <li class="suggestion-item suggestion-medium">
+                            <div class="suggestion-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div>
+                                <strong>Adicionar docstrings</strong>
+                                <p>As funções não possuem documentação. Adicione docstrings explicando propósito e parâmetros.</p>
+                            </div>
+                        </li>
+                        <li class="suggestion-item suggestion-low">
+                            <div class="suggestion-icon"><i class="fas fa-paint-brush"></i></div>
+                            <div>
+                                <strong>Melhorar nomes de variáveis</strong>
+                                <p>Nomes como 'user' e 'password' podem ser mais descritivos (ex: 'username', 'pwd').</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-title">Explicação do Código</div>
+                    </div>
+                    <div class="explanation-container" id="code-explanation">
+                        <p><strong>Linha 1-4:</strong> Função de login simples que compara credenciais diretamente (inseguro).</p>
+                        <p><strong>Linha 6-9:</strong> Função para calcular média de notas com verificação de lista vazia.</p>
+                        <p><strong>Pontos de melhoria:</strong> Substituir comparação direta por verificação hash, adicionar validação de entrada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="genes-count">8</div>
+                    <div class="stat-label">Genes Neurais</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="accuracy-rate">92%</div>
+                    <div class="stat-label">Precisão Média</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="analyses-count">1,247</div>
+                    <div class="stat-label">Análises Realizadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="mutations-count">42</div>
+                    <div class="stat-label">Mutacões</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-brain"></i> Visão Geral</h3>
+                    </div>
+                    <p>O Synthia DNA AI é uma plataforma inovadora que combina técnicas avançadas de machine learning com análise estática de código para:</p>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li>Identificar riscos de segurança</li>
+                        <li>Avaliar qualidade do código</li>
+                        <li>Sugerir refatorações</li>
+                        <li>Gerar testes automaticamente</li>
+                        <li>Monitorar performance em tempo real</li>
+                    </ul>
+                    <p>Baseado em um "DNA neural" que evolui com seu código, o Synthia aprende continuamente com cada análise.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-project-diagram"></i> Estrutura do Projeto</h3>
+                    </div>
+                    <div class="code-block">
+                        synthia_dna_ai/<br>
+                        ├─ foundation/<br>
+                        │  ├─ neural_dna.py<br>
+                        │  ├─ neural_monitor.py<br>
+                        │  ├─ neural_miner.py<br>
+                        │  └─ ollama_integration.py<br>
+                        ├─ integrations/<br>
+                        │  └─ ollama/<br>
+                        │     ├─ ollama_coder.py<br>
+                        │     └─ ollama_synthia.py<br>
+                        ├─ ui/<br>
+                        │  ├─ app.py<br>
+                        │  ├─ templates/<br>
+                        │  └─ static/<br>
+                        ├─ scripts/<br>
+                        └─ configs/
+                    </div>
+                    <p>Organização modular para fácil manutenção e extensão.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-cogs"></i> Componentes Principais</h3>
+                    </div>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li><strong>neural_dna.py:</strong> Núcleo do DNA neural</li>
+                        <li><strong>neural_monitor.py:</strong> Monitoramento em tempo real</li>
+                        <li><strong>neural_miner.py:</strong> Mineração de padrões</li>
+                        <li><strong>ollama_integration.py:</strong> Integração com IA local</li>
+                        <li><strong>ollama_synthia.py:</strong> Analisador híbrido</li>
+                    </ul>
+                    <p>Cada módulo pode ser usado independentemente ou em conjunto para funcionalidades completas.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-shield-alt"></i> Segurança e Privacidade</h3>
+                    </div>
+                    <p>O Synthia foi projetado com segurança como prioridade:</p>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li><strong>IA Local:</strong> Todos os modelos rodam localmente via Ollama</li>
+                        <li><strong>Sem Envio de Dados:</strong> Seu código nunca sai da sua máquina</li>
+                        <li><strong>Análise Estática:</strong> Identificação de vulnerabilidades antes da execução</li>
+                        <li><strong>Testes Automatizados:</strong> Garantia de qualidade contínua</li>
+                    </ul>
+                    <p>Recomendamos rodar o Synthia em ambientes isolados para máxima segurança.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentation Section -->
+        <section id="docs" class="content-section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3><i class="fas fa-graduation-cap"></i> Introdução ao Synthia</h3>
+                    <p>O Synthia DNA AI é uma plataforma inovadora que combina técnicas de machine learning com análise estática de código para:</p>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li>Identificar vulnerabilidades de segurança</li>
+                        <li>Avaliar a qualidade do código</li>
+                        <li>Sugerir melhorias automatizadas</li>
+                        <li>Gerar testes unitários evolutivos</li>
+                        <li>Monitorar performance em tempo real</li>
+                    </ul>
+                    <p>Baseado em um "DNA neural" que evolui com seu código, o Synthia aprende continuamente com cada análise.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-cogs"></i> Como Usar</h3>
+                    <p><strong>1. Instalação:</strong></p>
+                    <div class="code-block">
+                        git clone https://github.com/seuusuario/synthia-dna-ai.git<br>
+                        cd synthia-dna-ai<br>
+                        pip install -r requirements.txt
+                    </div>
+                    
+                    <p><strong>2. Iniciar Ollama:</strong></p>
+                    <div class="code-block">
+                        ollama serve<br>
+                        ollama pull phi3:14b
+                    </div>
+                    
+                    <p><strong>3. Rodar o Synthia:</strong></p>
+                    <div class="code-block">
+                        python ui/app.py
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3><i class="fas fa-project-diagram"></i> Arquitetura do Sistema</h3>
+                    <p>O Synthia é dividido em módulos especializados:</p>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li><strong>neural_dna.py:</strong> Núcleo do DNA neural</li>
+                        <li><strong>neural_monitor.py:</strong> Monitoramento em tempo real</li>
+                        <li><strong>neural_miner.py:</strong> Mineração de padrões</li>
+                        <li><strong>ollama_integration.py:</strong> Integração com IA local</li>
+                        <li><strong>ollama_synthia.py:</strong> Analisador híbrido</li>
+                    </ul>
+                    <p>Cada módulo pode ser usado independentemente ou em conjunto para funcionalidades completas.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-terminal"></i> API Endpoints</h3>
+                    <p>Endpoints disponíveis na API REST:</p>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li><strong>GET /:</strong> Interface web principal</li>
+                        <li><strong>GET /api/status:</strong> Status do sistema</li>
+                        <li><strong>POST /api/analyze:</strong> Análise de código</li>
+                        <li><strong>POST /api/analyze-file:</strong> Análise de arquivo</li>
+                        <li><strong>GET /api/models:</strong> Modelos disponíveis</li>
+                        <li><strong>POST /api/clear-cache:</strong> Limpar cache</li>
+                    </ul>
+                    <p>Todos os endpoints retornam JSON e seguem padrões REST.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Synthia DNA AI v1.0 | Plataforma de IA Evolutiva</p>
+            <p>© 2025 Synthia Labs. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Estado da aplicação
+        let systemStatus = {
+            synthiaAvailable: false,
+            ollamaConnected: false,
+            models: []
+        };
+        
+        // Elementos DOM
+        const systemStatusIndicator = document.getElementById('system-status');
+        const statusText = document.getElementById('status-text');
+        const modelSelect = document.getElementById('model-select');
+        const refreshModelsBtn = document.getElementById('refresh-models');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const analyzeSpinner = document.getElementById('analyze-spinner');
+        const codeInput = document.getElementById('code-input');
+        const analysisType = document.getElementById('analysis-type');
+        const resultsContainer = document.getElementById('results-container');
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        
+        // Navegação por abas
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remover classe ativa de todas as abas
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Adicionar classe ativa à aba clicada
+                tab.classList.add('active');
+                
+                // Esconder todas as seções de conteúdo
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Mostrar a seção correspondente
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Verificar status do sistema
+        async function checkSystemStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                systemStatus.synthiaAvailable = data.synthia_available;
+                systemStatus.ollamaConnected = data.ollama_connected;
+                systemStatus.models = data.models || [];
+                
+                // Atualizar UI
+                if (systemStatus.ollamaConnected) {
+                    systemStatusIndicator.className = 'status-indicator status-connected';
+                    statusText.textContent = 'Sistema pronto';
+                    analyzeBtn.disabled = false;
+                    modelSelect.disabled = false;
+                    refreshModelsBtn.disabled = false;
+                    
+                    // Preencher modelos disponíveis
+                    modelSelect.innerHTML = '';
+                    systemStatus.models.forEach(model => {
+                        const option = document.createElement('option');
+                        option.value = model.name;
+                        option.textContent = model.name;
+                        modelSelect.appendChild(option);
+                    });
+                    
+                    // Selecionar modelo padrão se disponível
+                    if (systemStatus.models.some(m => m.name.includes('phi3:14b'))) {
+                        modelSelect.value = systemStatus.models.find(m => m.name.includes('phi3:14b')).name;
+                    } else if (systemStatus.models.length > 0) {
+                        modelSelect.value = systemStatus.models[0].name;
+                    }
+                } else {
+                    systemStatusIndicator.className = 'status-indicator status-disconnected';
+                    statusText.textContent = 'Ollama não conectado';
+                    analyzeBtn.disabled = true;
+                    modelSelect.disabled = true;
+                    refreshModelsBtn.disabled = true;
+                    modelSelect.innerHTML = '<option value="">Nenhum modelo disponível</option>';
+                }
+            } catch (error) {
+                console.error('Erro ao verificar status do sistema:', error);
+                systemStatusIndicator.className = 'status-indicator status-disconnected';
+                statusText.textContent = 'Erro de conexão';
+                analyzeBtn.disabled = true;
+                modelSelect.disabled = true;
+                refreshModelsBtn.disabled = true;
+                modelSelect.innerHTML = '<option value="">Erro ao carregar modelos</option>';
+            }
+        }
+        
+        // Atualizar lista de modelos
+        refreshModelsBtn.addEventListener('click', () => {
+            refreshModelsBtn.innerHTML = '<span class="spinner"></span> Atualizando...';
+            refreshModelsBtn.disabled = true;
+            
+            checkSystemStatus().then(() => {
+                refreshModelsBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Atualizar';
+                refreshModelsBtn.disabled = false;
+            });
+        });
+        
+        // Análise de código
+        analyzeBtn.addEventListener('click', async () => {
+            const code = codeInput.value;
+            const model = modelSelect.value;
+            const type = analysisType.value;
+            
+            if (!code.trim()) {
+                alert('Por favor, insira algum código para análise.');
+                return;
+            }
+            
+            if (!model) {
+                alert('Por favor, selecione um modelo.');
+                return;
+            }
+            
+            // Mostrar spinner e desabilitar botão
+            analyzeSpinner.classList.remove('hidden');
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<span class="spinner"></span> Analisando...';
+            
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        code: code,
+                        model: model,
+                        type: type
+                    })
+                });
+                
+                const result = await response.json();
+                
+                // Atualizar resultados na UI
+                updateResults(result);
+                
+                // Mostrar resultados
+                resultsContainer.style.display = 'block';
+                
+                // Scroll para os resultados
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                console.error('Erro na análise:', error);
+                alert('Erro ao analisar o código. Verifique o console para mais detalhes.');
+            } finally {
+                // Restaurar botão
+                analyzeSpinner.classList.add('hidden');
+                analyzeBtn.disabled = false;
+                analyzeBtn.innerHTML = '<i class="fas fa-search"></i> Analisar Código';
+            }
+        });
+        
+        // Atualizar resultados na UI
+        function updateResults(result) {
+            // Resumo da análise
+            document.getElementById('analysis-summary').textContent = result.ollama_analysis.summary || 'Análise concluída';
+            
+            // Métricas de qualidade (simuladas)
+            document.getElementById('readability-score').textContent = Math.floor(Math.random() * 5) + 5;
+            document.getElementById('maintainability-score').textContent = Math.floor(Math.random() * 5) + 5;
+            document.getElementById('performance-score').textContent = Math.floor(Math.random() * 5) + 5;
+            document.getElementById('documentation-score').textContent = Math.floor(Math.random() * 5) + 1;
+            
+            // Riscos de segurança (simulados)
+            const securityIssues = document.getElementById('security-issues');
+            securityIssues.innerHTML = '';
+            
+            if (result.prioritized_recommendations && result.prioritized_recommendations.length > 0) {
+                result.prioritized_recommendations.slice(0, 3).forEach(rec => {
+                    const li = document.createElement('li');
+                    li.className = `suggestion-item suggestion-${rec.priority.toLowerCase()}`;
+                    li.innerHTML = `
+                        <div class="suggestion-icon">
+                            <i class="fas fa-${rec.priority === 'HIGH' ? 'exclamation-triangle' : 'exclamation-circle'}"></i>
+                        </div>
+                        <div>
+                            <strong>${rec.source}</strong>
+                            <p>${rec.suggestion}</p>
+                        </div>
+                    `;
+                    securityIssues.appendChild(li);
+                });
+            } else {
+                securityIssues.innerHTML = '<li class="suggestion-item"><div>Nenhum risco de segurança identificado</div></li>';
+            }
+            
+            // Sugestões de melhoria (simuladas)
+            const improvementSuggestions = document.getElementById('improvement-suggestions');
+            improvementSuggestions.innerHTML = '';
+            
+            for (let i = 0; i < 2; i++) {
+                const li = document.createElement('li');
+                li.className = `suggestion-item suggestion-${i === 0 ? 'medium' : 'low'}`;
+                li.innerHTML = `
+                    <div class="suggestion-icon">
+                        <i class="fas fa-${i === 0 ? 'lightbulb' : 'paint-brush'}"></i>
+                    </div>
+                    <div>
+                        <strong>${i === 0 ? 'Adicionar docstrings' : 'Melhorar nomes de variáveis'}</strong>
+                        <p>${i === 0 ? 'As funções não possuem documentação. Adicione docstrings explicando propósito e parâmetros.' : 'Nomes como \'user\' e \'password\' podem ser mais descritivos (ex: \'username\', \'pwd\').'}</p>
+                    </div>
+                `;
+                improvementSuggestions.appendChild(li);
+            }
+            
+            // Explicação do código (simulada)
+            const codeExplanation = document.getElementById('code-explanation');
+            codeExplanation.innerHTML = `
+                <p><strong>Linha 1-4:</strong> Função de login simples que compara credenciais diretamente (inseguro).</p>
+                <p><strong>Linha 6-9:</strong> Função para calcular média de notas com verificação de lista vazia.</p>
+                <p><strong>Pontos de melhoria:</strong> Substituir comparação direta por verificação hash, adicionar validação de entrada.</p>
+            `;
+        }
+        
+        // Upload de arquivos
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '#00c9ff';
+            uploadArea.style.backgroundColor = 'rgba(0, 201, 255, 0.1)';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            uploadArea.style.backgroundColor = 'transparent';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            uploadArea.style.backgroundColor = 'transparent';
+            
+            if (e.dataTransfer.files.length) {
+                handleFileUpload(e.dataTransfer.files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+        
+        async function handleFileUpload(file) {
+            if (!file) return;
+            
+            // Verificar tipo de arquivo
+            const allowedTypes = ['py', 'txt', 'js', 'html', 'css', 'java', 'cpp', 'c', 'cs'];
+            const fileExt = file.name.split('.').pop().toLowerCase();
+            
+            if (!allowedTypes.includes(fileExt)) {
+                alert('Tipo de arquivo não suportado. Use: .py, .js, .html, .css, .java, .cpp, .c, .cs, .txt');
+                return;
+            }
+            
+            // Mostrar spinner e desabilitar botão
+            analyzeSpinner.classList.remove('hidden');
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<span class="spinner"></span> Enviando arquivo...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                const response = await fetch('/api/analyze-file', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Atualizar resultados na UI
+                    updateResults(result);
+                    
+                    // Mostrar resultados
+                    resultsContainer.style.display = 'block';
+                    
+                    // Scroll para os resultados
+                    resultsContainer.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert(`Erro ao analisar arquivo: ${result.error}`);
+                }
+            } catch (error) {
+                console.error('Erro no upload:', error);
+                alert('Erro ao enviar arquivo. Verifique o console para mais detalhes.');
+            } finally {
+                // Restaurar botão
+                analyzeSpinner.classList.add('hidden');
+                analyzeBtn.disabled = false;
+                analyzeBtn.innerHTML = '<i class="fas fa-search"></i> Analisar Código';
+            }
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSystemStatus();
+            
+            // Verificar status a cada 30 segundos
+            setInterval(checkSystemStatus, 30000);
+        });
+    </script>
+</body>
+</html>

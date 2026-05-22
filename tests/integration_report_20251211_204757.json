@@ -1,0 +1,60 @@
+{
+  "summary": {
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 7,
+    "total": 8,
+    "success_rate": 0.0
+  },
+  "results": [
+    {
+      "test": "test_system_health_check",
+      "status": "failed",
+      "message": "Problemas de sa\u00fade detectados: ['module_fabrica_dia1', 'module_fabrica_cli', 'module_scanner_synthia']",
+      "icon": "\u274c"
+    },
+    {
+      "test": "test_basic_module_integration",
+      "status": "skipped",
+      "message": "M\u00f3dulos n\u00e3o encontrados para teste de integra\u00e7\u00e3o",
+      "icon": "\u23ed\ufe0f"
+    },
+    {
+      "test": "test_cli_command_flow",
+      "status": "skipped",
+      "message": "M\u00f3dulos CLI n\u00e3o encontrados",
+      "icon": "\u23ed\ufe0f"
+    },
+    {
+      "test": "test_scanner_fabrica_connection",
+      "status": "skipped",
+      "message": "M\u00f3dulos necess\u00e1rios n\u00e3o encontrados",
+      "icon": "\u23ed\ufe0f"
+    },
+    {
+      "test": "test_module_communication",
+      "status": "skipped",
+      "message": "M\u00f3dulos n\u00e3o dispon\u00edveis",
+      "icon": "\u23ed\ufe0f"
+    },
+    {
+      "test": "test_error_handling_integration",
+      "status": "skipped",
+      "message": "M\u00f3dulos n\u00e3o dispon\u00edveis",
+      "icon": "\u23ed\ufe0f"
+    },
+    {
+      "test": "test_data_persistence",
+      "status": "skipped",
+      "message": "F\u00e1brica n\u00e3o dispon\u00edvel",
+      "icon": "\u23ed\ufe0f"
+    },
+    {
+      "test": "test_end_to_end_workflow",
+      "status": "skipped",
+      "message": "M\u00f3dulos n\u00e3o dispon\u00edveis para E2E",
+      "icon": "\u23ed\ufe0f"
+    }
+  ]
+}

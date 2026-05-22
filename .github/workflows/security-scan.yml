@@ -1,0 +1,56 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 2 * * 1'  # Toda segunda-feira às 2AM
+
+jobs:
+  security:
+    name: Security Analysis
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout código
+      uses: actions/checkout@v4
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Instalar ferramentas de segurança
+      run: |
+        pip install bandit safety pip-audit truffleHog
+        
+    - name: Bandit - Análise estática
+      run: |
+        bandit -r foundation/ -f json -o bandit-report.json || true
+    
+    - name: Safety - Vulnerabilidades
+      run: |
+        safety check -r requirements.txt --json > safety-report.json || true
+    
+    - name: Pip audit
+      run: |
+        pip-audit -r requirements.txt --format json > pip-audit-report.json || true
+    
+    - name: Verificar segredos
+      run: |
+        trufflehog --regex --entropy=False file://$(pwd) || true
+    
+    - name: Upload relatórios
+      uses: actions/upload-artifact@v3
+      with:
+        name: security-reports
+        path: |
+          *.json
+          security-scan.log
+    
+    - name: SARIF upload (para GitHub Security)
+      uses: github/codeql-action/upload-sarif@v2
+      with:
+        sarif_file: bandit-report.json

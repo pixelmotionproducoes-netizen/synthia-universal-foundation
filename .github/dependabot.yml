@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # Atualiza dependências do Python
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    labels:
+      - "dependencies"
+      - "python"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "seu-username"
+    
+  # Atualiza ações do GitHub
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "github-actions"

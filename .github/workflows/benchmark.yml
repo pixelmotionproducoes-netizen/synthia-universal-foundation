@@ -1,0 +1,57 @@
+name: Performance Benchmark
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 6 * * 0'  # Domingo às 6AM
+
+jobs:
+  benchmark:
+    name: Performance Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout código
+      uses: actions/checkout@v4
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Instalar dependências
+      run: |
+        pip install -r requirements-dev.txt
+        pip install -e .
+        pip install pytest-benchmark
+    
+    - name: Rodar benchmarks
+      run: |
+        echo "=== Rodando benchmarks ==="
+        pytest tests/benchmarks/ -v --benchmark-only --benchmark-json benchmark-results.json
+    
+    - name: Comparar com baseline
+      run: |
+        echo "=== Comparando com baseline ==="
+        python scripts/compare_benchmarks.py benchmark-results.json baseline.json || true
+    
+    - name: Upload resultados
+      uses: actions/upload-artifact@v3
+      with:
+        name: benchmark-results
+        path: benchmark-results.json
+    
+    - name: Post para PR
+      uses: mshick/add-pr-comment@v2
+      if: github.event_name == 'pull_request'
+      with:
+        message: |
+          ## 📊 Resultados do Benchmark
+          
+          **Testes de performance concluídos!**
+          
+          Detalhes disponíveis nos artefatos do workflow.
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
